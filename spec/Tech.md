@@ -22,20 +22,20 @@ Camera (getUserMedia)
 
 ## Stack
 
-| Concern | Choice | Why |
-| --- | --- | --- |
-| Language | TypeScript (strict) | Type safety across map data, vision and scoring. |
-| UI framework | Svelte 5 + SvelteKit (static adapter) | Small bundles and fast on mid-range phones. |
-| Build | Vite | Standard, fast, first-class with SvelteKit. |
-| Vision | OpenCV.js (WASM) in a Web Worker | Mature homography, feature matching, color space tools; keeps the UI thread smooth. |
-| Optional ML (later) | ONNX Runtime Web with WebGPU / WASM | Only if classic CV misses accuracy targets. |
-| Offline | Service worker via `vite-plugin-pwa` | Works at a game table with bad Wi-Fi. |
-| Storage | IndexedDB (via `idb`) | Cached maps, calibration, recent games. |
-| Fuzzy search | Custom scorer, or `fuse.js` | Typo-tolerant ticket matching, see below. |
-| Unit tests | Vitest | Scoring engine and matching logic. |
-| E2E tests | Playwright with a fake camera stream | Feeds recorded board videos as the camera input. |
-| Lint / format | ESLint + Prettier + `svelte-check` | Enforced in CI. |
-| Hosting | Cloudflare Pages at `tickettoride.nilaygautam.com` | Free static hosting with HTTPS, which camera access requires. |
+| Concern             | Choice                                             | Why                                                                                 |
+| ------------------- | -------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Language            | TypeScript (strict)                                | Type safety across map data, vision and scoring.                                    |
+| UI framework        | Svelte 5 + SvelteKit (static adapter)              | Small bundles and fast on mid-range phones.                                         |
+| Build               | Vite                                               | Standard, fast, first-class with SvelteKit.                                         |
+| Vision              | OpenCV.js (WASM) in a Web Worker                   | Mature homography, feature matching, color space tools; keeps the UI thread smooth. |
+| Optional ML (later) | ONNX Runtime Web with WebGPU / WASM                | Only if classic CV misses accuracy targets.                                         |
+| Offline             | Service worker via `vite-plugin-pwa`               | Works at a game table with bad Wi-Fi.                                               |
+| Storage             | IndexedDB (via `idb`)                              | Cached maps, calibration, recent games.                                             |
+| Fuzzy search        | Custom scorer, or `fuse.js`                        | Typo-tolerant ticket matching, see below.                                           |
+| Unit tests          | Vitest                                             | Scoring engine and matching logic.                                                  |
+| E2E tests           | Playwright with a fake camera stream               | Feeds recorded board videos as the camera input.                                    |
+| Lint / format       | ESLint + Prettier + `svelte-check`                 | Enforced in CI.                                                                     |
+| Hosting             | Cloudflare Pages at `tickettoride.nilaygautam.com` | Free static hosting with HTTPS, which camera access requires.                       |
 
 ## Why map-aware detection instead of counting trains
 
@@ -214,10 +214,10 @@ If testing finds the fuzzy matcher failing on real input, a small on-device embe
 
 ## Known risks
 
-| Risk | Mitigation |
-| --- | --- |
-| Lighting makes colors unreliable | CIELAB, calibration, white balance from the board, multi-frame voting, review screen. |
-| iOS Safari camera quirks | Test early (Phase 1), use `playsinline`, request the rear camera with `facingMode: "environment"`. |
-| Board is too big to fit in one frame | Guidance overlay; later, stitching two frames with the same homography approach. |
-| Authoring map data for many maps is slow | Authoring tool built in Phase 2, before maps beyond Europe. |
-| Trademark or artwork issues | Geometry-only map data, unofficial disclaimer, no logos or art in the app. |
+| Risk                                     | Mitigation                                                                                         |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Lighting makes colors unreliable         | CIELAB, calibration, white balance from the board, multi-frame voting, review screen.              |
+| iOS Safari camera quirks                 | Test early (Phase 1), use `playsinline`, request the rear camera with `facingMode: "environment"`. |
+| Board is too big to fit in one frame     | Guidance overlay; later, stitching two frames with the same homography approach.                   |
+| Authoring map data for many maps is slow | Authoring tool built in Phase 2, before maps beyond Europe.                                        |
+| Trademark or artwork issues              | Geometry-only map data, unofficial disclaimer, no logos or art in the app.                         |
