@@ -66,7 +66,7 @@ export function routeSlots(map: MapDefinition, route: MapRoute): SlotGeometry[] 
 	});
 }
 
-/** Route centerline endpoints in board units, offset for double routes. */
+/** Route centerline endpoints and owner badge point in board units, offset for double routes. */
 export function routeLine(map: MapDefinition, route: MapRoute) {
 	const slots = routeSlots(map, route);
 	const first = slots[0];
@@ -75,5 +75,11 @@ export function routeLine(map: MapDefinition, route: MapRoute) {
 		x: s.x + dir * Math.cos(s.angle) * (s.length / 2),
 		y: s.y + dir * Math.sin(s.angle) * (s.length / 2)
 	});
-	return { start: half(first, -1), end: half(last, 1), slots };
+	const start = half(first, -1);
+	const end = half(last, 1);
+	// Twin lanes put their badges at opposite ends, measured in one shared direction.
+	const along = 0.5 + lane(route) * 0.25;
+	const t = route.from < route.to ? along : 1 - along;
+	const badge = { x: start.x + (end.x - start.x) * t, y: start.y + (end.y - start.y) * t };
+	return { start, end, badge, slots };
 }

@@ -13,6 +13,7 @@
 	import { applyGains, type Rgb } from '#lib/vision/color.js';
 	import {
 		applyHomography,
+		distance,
 		isConvexQuad,
 		type Homography,
 		type Point,
@@ -176,7 +177,7 @@
 			status = result.status;
 			quad = result.quad;
 			boardToImage = result.boardToImage;
-			gains = result.gains;
+			if (result.quad) gains = result.gains;
 			detections = result.detections;
 			confidentShare = result.confidentShare;
 			if (result.status === 'ready') {
@@ -303,12 +304,13 @@
 				id: r.id,
 				a: applyHomography(h, line.start),
 				b: applyHomography(h, line.end),
+				badge: applyHomography(h, line.badge),
 				detection: colorOf.get(r.id)
 			};
 		});
 	});
-	const badgeSize = (s: { a: Point; b: Point }) =>
-		Math.min(frameSize.width / 50, Math.hypot(s.b.x - s.a.x, s.b.y - s.a.y) * 0.45);
+	const badgeSize = (s: { a: Point; b: Point; badge: Point }) =>
+		Math.min(frameSize.width / 50, Math.min(distance(s.badge, s.a), distance(s.badge, s.b)) * 0.9);
 	const points = (q: Point[]) => q.map((p) => `${p.x},${p.y}`).join(' ');
 </script>
 
@@ -363,12 +365,7 @@
 				{/each}
 				{#each routeSegments as s (s.id)}
 					{#if s.detection?.color}
-						<RouteBadge
-							x={(s.a.x + s.b.x) / 2}
-							y={(s.a.y + s.b.y) / 2}
-							size={badgeSize(s)}
-							color={s.detection.color}
-						/>
+						<RouteBadge x={s.badge.x} y={s.badge.y} size={badgeSize(s)} color={s.detection.color} />
 					{/if}
 				{/each}
 			{/if}

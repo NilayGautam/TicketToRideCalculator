@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { routeLine } from '#lib/maps/layout.js';
 	import { cityPoint } from '#lib/maps/layout.js';
+	import { distance } from '#lib/vision/geometry.js';
 	import type { MapDefinition } from '#lib/maps/schema.js';
 	import { PLAYER_INFO, type PlayerColor } from '#lib/players.js';
 	import type { Claims } from '#lib/scoring/index.js';
@@ -52,7 +53,8 @@
 			const a = toView(line.start);
 			const b = toView(line.end);
 			const len = Math.hypot(b.x - a.x, b.y - a.y);
-			return { route: r, a, b, len, owner: claims[r.id] ?? null };
+			const badge = toView(line.badge);
+			return { route: r, a, b, len, badge, owner: claims[r.id] ?? null };
 		})
 	);
 
@@ -98,8 +100,10 @@
 		focus ? new Set(visible.flatMap((r) => [r.route.from, r.route.to])) : null
 	);
 	/** Largest badge, up to 20 units, that stays clear of the station circles at both ends. */
-	const badgeSize = (len: number) =>
-		Math.max(sw(12), Math.min(sw(20), (len / 2 - sw(8)) * Math.SQRT2));
+	const badgeSize = (r: { a: Point; b: Point; badge: Point }) => {
+		const clear = Math.min(distance(r.badge, r.a), distance(r.badge, r.b)) - sw(8);
+		return Math.max(sw(12), Math.min(sw(20), clear * Math.SQRT2));
+	};
 	const cityName = (id: string) => map.cities.find((c) => c.id === id)?.name ?? id;
 </script>
 
@@ -159,12 +163,7 @@
 
 	{#each visible as r (r.route.id)}
 		{#if r.owner}
-			<RouteBadge
-				x={(r.a.x + r.b.x) / 2}
-				y={(r.a.y + r.b.y) / 2}
-				size={badgeSize(r.len)}
-				color={r.owner}
-			/>
+			<RouteBadge x={r.badge.x} y={r.badge.y} size={badgeSize(r)} color={r.owner} />
 		{/if}
 	{/each}
 

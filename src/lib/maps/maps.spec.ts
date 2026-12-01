@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { z } from 'zod';
 import { MAPS, getMap, mapDefinitionSchema } from '.';
+import { routeLine } from './layout';
 import europeData from './data/europe.json' with { type: 'json' };
 
 describe('map registry', () => {
@@ -81,5 +82,34 @@ describe('map schema validation', () => {
 		const data = clone();
 		data.tickets.push(data.tickets[0]);
 		expect(mapDefinitionSchema.safeParse(data).success).toBe(false);
+	});
+});
+
+describe('owner badge placement', () => {
+	const europe = getMap('europe')!;
+	// A badge is an upright square at most 0.02 board heights wide; twin lanes sit only 0.018 apart.
+	const BADGE = 0.02;
+	const gap = (map: typeof europe, a: (typeof europe.routes)[number]) => {
+		const twin = map.routes.find((r) => r.id === a.doubleOf)!;
+		const p = routeLine(map, a).badge;
+		const q = routeLine(map, twin).badge;
+		return Math.max(Math.abs(p.x - q.x), Math.abs(p.y - q.y));
+	};
+
+	it('keeps both lanes of every double route legible', () => {
+		const doubles = europe.routes.filter((r) => r.doubleOf);
+		expect(doubles.length).toBeGreaterThan(0);
+		for (const r of doubles) expect(gap(europe, r), r.id).toBeGreaterThanOrEqual(BADGE);
+	});
+
+	it('separates twin lanes even when one is listed in the opposite direction', () => {
+		const pair = europe.routes.find((r) => r.doubleOf)!;
+		const flipped = {
+			...europe,
+			routes: europe.routes.map((r) =>
+				r.id === pair.doubleOf ? { ...r, from: r.to, to: r.from } : r
+			)
+		};
+		expect(gap(flipped, pair)).toBeGreaterThanOrEqual(BADGE);
 	});
 });
