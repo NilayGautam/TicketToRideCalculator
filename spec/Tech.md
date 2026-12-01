@@ -49,39 +49,14 @@ This turns a hard open-ended detection problem into a small, well-constrained cl
 Each map is a JSON file validated by a schema (Zod).
 It stores geometry only, never board artwork.
 
-```ts
-type MapDefinition = {
-  id: string;                    // "usa"
-  name: string;                  // "USA"
-  board: { width: number; height: number; aspect: number }; // normalized coordinate space
-  cities: { id: string; name: string; aliases: string[]; x: number; y: number }[];
-  routes: {
-    id: string;
-    from: string;                // city id
-    to: string;
-    length: number;
-    color: "red" | "blue" | ... | "gray"; // printed route color, informational
-    kind: "normal" | "tunnel" | "ferry";
-    ferryLocomotives?: number;
-    doubleOf?: string;           // id of the parallel route
-    slots: { x: number; y: number; angle: number }[]; // center of each train space
-  }[];
-  tickets: { id: string; from: string; to: string; points: number; deck?: "long" | "short" }[];
-  rules: {
-    routePoints: Record<number, number>; // e.g. {1:1, 2:2, 3:4, 4:7, 5:10, 6:15, 8:21}
-    longestRouteBonus?: number;          // 10 on USA
-    globetrotterBonus?: number;          // used on some maps instead of longest route
-    stations?: { count: number; pointsPerUnused: number };
-    doubleRoutesMinPlayers?: number;
-  };
-};
-```
+The schema in `src/lib/maps/schema.ts` is the authoritative format.
+In short, a map has cities (with aliases and optional normalized positions), routes (ends, length, printed color, kind, optional double-route twin and per-space slot positions), tickets, and rules (route points by length, trains per player, longest route bonus, stations, double-route player minimum).
 
 ### Map authoring tool
 
 Supporting many maps means map data is the main ongoing cost.
 We build an authoring page (`/author`) where you load a photo of your own board, tap the corners, and click each train slot along each route.
-It exports the JSON above.
+It exports a map file in that format.
 The photo itself is used only locally and is never committed.
 Tickets and city names are typed in once per map.
 
