@@ -24,8 +24,8 @@ This is already useful on its own and acts as the fallback if the camera fails.
 
 ## Phase 2 - Map authoring tool
 
-- `/dev/author` page: load a local board photo, set corners, click slots along each route, enter tickets.
-- Export and validate map JSON, and generate the board fingerprint.
+- `/author` page: load a local board photo, set corners, tap each city and each train space.
+- Export map JSON with exact positions.
 - Re-author Europe with exact slot positions from photos of our own board.
 
 **Done when:** a new map can be authored in an evening.
@@ -33,8 +33,8 @@ This is already useful on its own and acts as the fallback if the camera fails.
 ## Phase 3 - Camera and board registration
 
 - Camera permission flow, rear camera, iOS Safari and Android Chrome support.
-- OpenCV.js in a Web Worker, loaded lazily.
-- Fingerprint matching + RANSAC homography, quadrilateral fallback, tap-the-corners fallback.
+- Vision pipeline in plain TypeScript.
+- Guided board-edge detection with frame-to-frame tracking, plus a tap-the-corners fallback.
 - Live overlay of route outlines on the camera feed to show the board is locked on.
 
 **Done when:** the overlay lines up with the real board in live video on both platforms.

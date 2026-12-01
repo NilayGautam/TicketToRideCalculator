@@ -9,7 +9,7 @@ There is no backend in v1.
 ```
 Camera (getUserMedia)
   -> Frame grabber (main thread)
-  -> Vision worker (Web Worker, OpenCV.js)
+  -> Vision pipeline (plain TypeScript, src/lib/vision)
        1. Board detection + homography
        2. Route slot sampling
        3. Color classification + confidence
@@ -22,20 +22,20 @@ Camera (getUserMedia)
 
 ## Stack
 
-| Concern             | Choice                                             | Why                                                                                 |
-| ------------------- | -------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Language            | TypeScript (strict)                                | Type safety across map data, vision and scoring.                                    |
-| UI framework        | Svelte 5 + SvelteKit (static adapter)              | Small bundles and fast on mid-range phones.                                         |
-| Build               | Vite                                               | Standard, fast, first-class with SvelteKit.                                         |
-| Vision              | OpenCV.js (WASM) in a Web Worker                   | Mature homography, feature matching, color space tools; keeps the UI thread smooth. |
-| Optional ML (later) | ONNX Runtime Web with WebGPU / WASM                | Only if classic CV misses accuracy targets.                                         |
-| Offline             | Service worker via `vite-plugin-pwa`               | Works at a game table with bad Wi-Fi.                                               |
-| Storage             | IndexedDB (via `idb`)                              | Cached maps, calibration, recent games.                                             |
-| Fuzzy search        | Custom scorer, or `fuse.js`                        | Typo-tolerant ticket matching, see below.                                           |
-| Unit tests          | Vitest                                             | Scoring engine and matching logic.                                                  |
-| E2E tests           | Playwright with a fake camera stream               | Feeds recorded board videos as the camera input.                                    |
-| Lint / format       | ESLint + Prettier + `svelte-check`                 | Enforced in CI.                                                                     |
-| Hosting             | Cloudflare Pages at `tickettoride.nilaygautam.com` | Free static hosting with HTTPS, which camera access requires.                       |
+| Concern             | Choice                                             | Why                                                                                           |
+| ------------------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Language            | TypeScript (strict)                                | Type safety across map data, vision and scoring.                                              |
+| UI framework        | Svelte 5 + SvelteKit (static adapter)              | Small bundles and fast on mid-range phones.                                                   |
+| Build               | Vite                                               | Standard, fast, first-class with SvelteKit.                                                   |
+| Vision              | Hand-written TypeScript (`src/lib/vision`)         | The pipeline only needs a homography, edge profiles and Lab color math; no 8MB WASM download. |
+| Optional ML (later) | ONNX Runtime Web with WebGPU / WASM                | Only if classic CV misses accuracy targets.                                                   |
+| Offline             | Service worker via `vite-plugin-pwa`               | Works at a game table with bad Wi-Fi.                                                         |
+| Storage             | IndexedDB (via `idb`)                              | Cached maps, calibration, recent games.                                                       |
+| Fuzzy search        | Custom scorer (`src/lib/tickets/match.ts`)         | Typo-tolerant ticket matching, see below.                                                     |
+| Unit tests          | Vitest                                             | Scoring engine and matching logic.                                                            |
+| E2E tests           | Playwright with a fake camera stream               | Feeds recorded board videos as the camera input.                                              |
+| Lint / format       | ESLint + Prettier + `svelte-check`                 | Enforced in CI.                                                                               |
+| Hosting             | Cloudflare Pages at `tickettoride.nilaygautam.com` | Free static hosting with HTTPS, which camera access requires.                                 |
 
 ## Why map-aware detection instead of counting trains
 
@@ -54,7 +54,6 @@ type MapDefinition = {
   id: string;                    // "usa"
   name: string;                  // "USA"
   board: { width: number; height: number; aspect: number }; // normalized coordinate space
-  fingerprint?: BoardFingerprint; // feature descriptors for auto-detection, see Board detection
   cities: { id: string; name: string; aliases: string[]; x: number; y: number }[];
   routes: {
     id: string;
@@ -81,7 +80,7 @@ type MapDefinition = {
 ### Map authoring tool
 
 Supporting many maps means map data is the main ongoing cost.
-We build an internal authoring page (`/dev/author`) where you load a photo of your own board, tap the corners, and click each train slot along each route.
+We build an authoring page (`/author`) where you load a photo of your own board, tap the corners, and click each train slot along each route.
 It exports the JSON above.
 The photo itself is used only locally and is never committed.
 Tickets and city names are typed in once per map.
@@ -90,16 +89,14 @@ Tickets and city names are typed in once per map.
 
 Goal: find a homography that maps the normalized board coordinates onto the camera frame.
 
-1. **Auto, fingerprint matching (primary).**
-   Each map stores a compact fingerprint: ORB keypoint positions and binary descriptors from a reference photo.
-   We store descriptors, not an image, so no artwork is redistributed.
-   Each frame is matched with ORB + ratio test, and RANSAC estimates the homography.
-2. **Auto, quadrilateral fallback.**
-   Detect the largest four-sided contour (the board edge) and use it as the corners.
-3. **Manual fallback.**
-   If both fail for a few seconds, prompt the user to tap the four board corners on a frozen frame.
+1. **Guided edge detection (primary).**
+   The camera screen shows a board-shaped guide frame.
+   Along each guide edge, the scanner reads brightness profiles perpendicular to the edge, takes the strongest step as a board-edge point, fits a line through those points with outlier trimming, and intersects neighboring lines to get the corners.
+   Once found, the next frame searches near the last outline, so tracking follows small hand movements.
+2. **Manual fallback.**
+   The "Corners" button freezes the frame and the user taps the four board corners.
 
-The homography is tracked frame to frame, so it only needs a full re-match when tracking is lost.
+Feature fingerprint matching (ORB + RANSAC) remains a later option if guided detection proves too strict in the field.
 
 ## Route color classification
 
@@ -199,7 +196,7 @@ If testing finds the fuzzy matcher failing on real input, a small on-device embe
 
 - Vision pipeline at 10 frames per second or more on a mid-range phone from about 2022 (for example a Pixel 6a or iPhone 12).
 - Processing runs at a reduced resolution (about 1280px on the long side) for live tracking, with the full-resolution frame used for the final capture.
-- OpenCV.js is loaded lazily and cached by the service worker, so the first screen loads fast.
+- The vision code is a few kilobytes of TypeScript, cached by the service worker with the rest of the app.
 
 ## Testing strategy
 
@@ -219,5 +216,5 @@ If testing finds the fuzzy matcher failing on real input, a small on-device embe
 | Lighting makes colors unreliable         | CIELAB, calibration, white balance from the board, multi-frame voting, review screen.              |
 | iOS Safari camera quirks                 | Test early (Phase 1), use `playsinline`, request the rear camera with `facingMode: "environment"`. |
 | Board is too big to fit in one frame     | Guidance overlay; later, stitching two frames with the same homography approach.                   |
-| Authoring map data for many maps is slow | Authoring tool built in Phase 2, before maps beyond Europe.                                        |
+| Authoring map data for many maps is slow | Authoring tool at `/author`, built before maps beyond Europe.                                      |
 | Trademark or artwork issues              | Geometry-only map data, unofficial disclaimer, no logos or art in the app.                         |

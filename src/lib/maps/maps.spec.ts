@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { z } from 'zod';
 import { MAPS, getMap, mapDefinitionSchema } from '.';
-import europeData from './data/europe.json';
+import europeData from './data/europe.json' with { type: 'json' };
 
 describe('map registry', () => {
 	it('loads every map through the schema', () => {

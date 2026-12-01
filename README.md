@@ -32,3 +32,9 @@ npm run build        # static site in build/
 
 Maps live in `src/lib/maps/data/*.json` and are validated by `src/lib/maps/schema.ts` when the app loads.
 A map with `"unverified": true` has not yet been checked route by route against a physical board.
+
+### Calibrating a map to a real board
+
+City positions in `europe.json` start as approximate geography, which is enough for the diagram but not for the camera.
+Open `/author`, choose a straight-down photo of the board, tap the four corners, every city and every train space, then replace the map file with the download.
+The camera scanner uses those exact positions from then on.

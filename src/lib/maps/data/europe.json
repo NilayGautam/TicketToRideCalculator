@@ -9,237 +9,425 @@
 		{
 			"id": "amsterdam",
 			"name": "Amsterdam",
-			"aliases": []
+			"aliases": [],
+			"position": {
+				"x": 0.2982,
+				"y": 0.3434
+			}
 		},
 		{
 			"id": "angora",
 			"name": "Angora",
-			"aliases": ["Ankara"]
+			"aliases": ["Ankara"],
+			"position": {
+				"x": 0.8073,
+				"y": 0.8151
+			}
 		},
 		{
 			"id": "athina",
 			"name": "Athina",
-			"aliases": ["Athens"]
+			"aliases": ["Athens"],
+			"position": {
+				"x": 0.64,
+				"y": 0.8868
+			}
 		},
 		{
 			"id": "barcelona",
 			"name": "Barcelona",
-			"aliases": []
+			"aliases": [],
+			"position": {
+				"x": 0.2491,
+				"y": 0.7585
+			}
 		},
 		{
 			"id": "berlin",
 			"name": "Berlin",
-			"aliases": []
+			"aliases": [],
+			"position": {
+				"x": 0.4527,
+				"y": 0.3396
+			}
 		},
 		{
 			"id": "brest",
 			"name": "Brest",
-			"aliases": []
+			"aliases": [],
+			"position": {
+				"x": 0.1273,
+				"y": 0.4943
+			}
 		},
 		{
 			"id": "brindisi",
 			"name": "Brindisi",
-			"aliases": []
+			"aliases": [],
+			"position": {
+				"x": 0.5345,
+				"y": 0.7887
+			}
 		},
 		{
 			"id": "bruxelles",
 			"name": "Bruxelles",
-			"aliases": ["Brussels"]
+			"aliases": ["Brussels"],
+			"position": {
+				"x": 0.2882,
+				"y": 0.4019
+			}
 		},
 		{
 			"id": "bucuresti",
 			"name": "Bucuresti",
-			"aliases": ["Bucharest"]
+			"aliases": ["Bucharest"],
+			"position": {
+				"x": 0.6836,
+				"y": 0.6453
+			}
 		},
 		{
 			"id": "budapest",
 			"name": "Budapest",
-			"aliases": []
+			"aliases": [],
+			"position": {
+				"x": 0.5545,
+				"y": 0.5283
+			}
 		},
 		{
 			"id": "cadiz",
 			"name": "Cadiz",
-			"aliases": []
+			"aliases": [],
+			"position": {
+				"x": 0.0945,
+				"y": 0.9434
+			}
 		},
 		{
 			"id": "constantinople",
 			"name": "Constantinople",
-			"aliases": ["Istanbul"]
+			"aliases": ["Istanbul"],
+			"position": {
+				"x": 0.7364,
+				"y": 0.7736
+			}
 		},
 		{
 			"id": "danzig",
 			"name": "Danzig",
-			"aliases": ["Gdansk"]
+			"aliases": ["Gdansk"],
+			"position": {
+				"x": 0.5473,
+				"y": 0.2698
+			}
 		},
 		{
 			"id": "dieppe",
 			"name": "Dieppe",
-			"aliases": []
+			"aliases": [],
+			"position": {
+				"x": 0.2291,
+				"y": 0.4377
+			}
 		},
 		{
 			"id": "edinburgh",
 			"name": "Edinburgh",
-			"aliases": []
+			"aliases": [],
+			"position": {
+				"x": 0.1509,
+				"y": 0.2094
+			}
 		},
 		{
 			"id": "erzurum",
 			"name": "Erzurum",
-			"aliases": []
+			"aliases": [],
+			"position": {
+				"x": 0.96,
+				"y": 0.8151
+			}
 		},
 		{
 			"id": "essen",
 			"name": "Essen",
-			"aliases": []
+			"aliases": [],
+			"position": {
+				"x": 0.3364,
+				"y": 0.3792
+			}
 		},
 		{
 			"id": "frankfurt",
 			"name": "Frankfurt",
-			"aliases": []
+			"aliases": [],
+			"position": {
+				"x": 0.3673,
+				"y": 0.4302
+			}
 		},
 		{
 			"id": "kharkov",
 			"name": "Kharkov",
-			"aliases": ["Kharkiv"]
+			"aliases": ["Kharkiv"],
+			"position": {
+				"x": 0.8673,
+				"y": 0.434
+			}
 		},
 		{
 			"id": "kobenhavn",
 			"name": "Kobenhavn",
-			"aliases": ["Copenhagen"]
+			"aliases": ["Copenhagen"],
+			"position": {
+				"x": 0.4382,
+				"y": 0.2189
+			}
 		},
 		{
 			"id": "kyiv",
 			"name": "Kyiv",
-			"aliases": ["Kiev"]
+			"aliases": ["Kiev"],
+			"position": {
+				"x": 0.7636,
+				"y": 0.417
+			}
 		},
 		{
 			"id": "lisboa",
 			"name": "Lisboa",
-			"aliases": ["Lisbon"]
+			"aliases": ["Lisbon"],
+			"position": {
+				"x": 0.0436,
+				"y": 0.8604
+			}
 		},
 		{
 			"id": "london",
 			"name": "London",
-			"aliases": []
+			"aliases": [],
+			"position": {
+				"x": 0.2073,
+				"y": 0.3774
+			}
 		},
 		{
 			"id": "madrid",
 			"name": "Madrid",
-			"aliases": []
+			"aliases": [],
+			"position": {
+				"x": 0.1418,
+				"y": 0.7962
+			}
 		},
 		{
 			"id": "marseille",
 			"name": "Marseille",
-			"aliases": []
+			"aliases": [],
+			"position": {
+				"x": 0.3073,
+				"y": 0.6868
+			}
 		},
 		{
 			"id": "moskva",
 			"name": "Moskva",
-			"aliases": ["Moscow"]
+			"aliases": ["Moscow"],
+			"position": {
+				"x": 0.8927,
+				"y": 0.217
+			}
 		},
 		{
 			"id": "munchen",
 			"name": "Munchen",
-			"aliases": ["Munich"]
+			"aliases": ["Munich"],
+			"position": {
+				"x": 0.42,
+				"y": 0.5057
+			}
 		},
 		{
 			"id": "palermo",
 			"name": "Palermo",
-			"aliases": []
+			"aliases": [],
+			"position": {
+				"x": 0.4527,
+				"y": 0.883
+			}
 		},
 		{
 			"id": "pamplona",
 			"name": "Pamplona",
-			"aliases": []
+			"aliases": [],
+			"position": {
+				"x": 0.18,
+				"y": 0.7057
+			}
 		},
 		{
 			"id": "paris",
 			"name": "Paris",
-			"aliases": []
+			"aliases": [],
+			"position": {
+				"x": 0.2518,
+				"y": 0.4774
+			}
 		},
 		{
 			"id": "petrograd",
 			"name": "Petrograd",
-			"aliases": ["St Petersburg", "Saint Petersburg"]
+			"aliases": ["St Petersburg", "Saint Petersburg"],
+			"position": {
+				"x": 0.76,
+				"y": 0.0604
+			}
 		},
 		{
 			"id": "riga",
 			"name": "Riga",
-			"aliases": []
+			"aliases": [],
+			"position": {
+				"x": 0.6473,
+				"y": 0.1717
+			}
 		},
 		{
 			"id": "roma",
 			"name": "Roma",
-			"aliases": ["Rome"]
+			"aliases": ["Rome"],
+			"position": {
+				"x": 0.4364,
+				"y": 0.7396
+			}
 		},
 		{
 			"id": "rostov",
 			"name": "Rostov",
-			"aliases": []
+			"aliases": [],
+			"position": {
+				"x": 0.9309,
+				"y": 0.5396
+			}
 		},
 		{
 			"id": "sarajevo",
 			"name": "Sarajevo",
-			"aliases": []
+			"aliases": [],
+			"position": {
+				"x": 0.5436,
+				"y": 0.666
+			}
 		},
 		{
 			"id": "sevastopol",
 			"name": "Sevastopol",
-			"aliases": []
+			"aliases": [],
+			"position": {
+				"x": 0.8182,
+				"y": 0.6377
+			}
 		},
 		{
 			"id": "smolensk",
 			"name": "Smolensk",
-			"aliases": []
+			"aliases": [],
+			"position": {
+				"x": 0.7909,
+				"y": 0.2528
+			}
 		},
 		{
 			"id": "smyrna",
 			"name": "Smyrna",
-			"aliases": ["Izmir"]
+			"aliases": ["Izmir"],
+			"position": {
+				"x": 0.7018,
+				"y": 0.8717
+			}
 		},
 		{
 			"id": "sochi",
 			"name": "Sochi",
-			"aliases": []
+			"aliases": [],
+			"position": {
+				"x": 0.9309,
+				"y": 0.6755
+			}
 		},
 		{
 			"id": "sofia",
 			"name": "Sofia",
-			"aliases": []
+			"aliases": [],
+			"position": {
+				"x": 0.6327,
+				"y": 0.7094
+			}
 		},
 		{
 			"id": "stockholm",
 			"name": "Stockholm",
-			"aliases": []
+			"aliases": [],
+			"position": {
+				"x": 0.5382,
+				"y": 0.083
+			}
 		},
 		{
 			"id": "venezia",
 			"name": "Venezia",
-			"aliases": ["Venice"]
+			"aliases": ["Venice"],
+			"position": {
+				"x": 0.4327,
+				"y": 0.6075
+			}
 		},
 		{
 			"id": "wien",
 			"name": "Wien",
-			"aliases": ["Vienna"]
+			"aliases": ["Vienna"],
+			"position": {
+				"x": 0.5073,
+				"y": 0.5019
+			}
 		},
 		{
 			"id": "warszawa",
 			"name": "Warszawa",
-			"aliases": ["Warsaw"]
+			"aliases": ["Warsaw"],
+			"position": {
+				"x": 0.5909,
+				"y": 0.3509
+			}
 		},
 		{
 			"id": "wilno",
 			"name": "Wilno",
-			"aliases": ["Vilnius"]
+			"aliases": ["Vilnius"],
+			"position": {
+				"x": 0.6691,
+				"y": 0.2566
+			}
 		},
 		{
 			"id": "zagrab",
 			"name": "Zagrab",
-			"aliases": ["Zagreb"]
+			"aliases": ["Zagreb"],
+			"position": {
+				"x": 0.5,
+				"y": 0.5925
+			}
 		},
 		{
 			"id": "zurich",
 			"name": "Zurich",
-			"aliases": []
+			"aliases": [],
+			"position": {
+				"x": 0.3636,
+				"y": 0.5321
+			}
 		}
 	],
 	"routes": [

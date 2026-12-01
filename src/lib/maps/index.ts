@@ -1,5 +1,5 @@
 import { mapDefinitionSchema, type MapDefinition } from './schema';
-import europeData from './data/europe.json';
+import europeData from './data/europe.json' with { type: 'json' };
 
 export * from './schema';
 
