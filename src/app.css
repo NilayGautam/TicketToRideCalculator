@@ -1,0 +1,290 @@
+@font-face {
+	font-family: 'Overpass';
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url('/fonts/overpass-latin-ext.woff2') format('woff2');
+	unicode-range:
+		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+		U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+		U+A720-A7FF;
+}
+@font-face {
+	font-family: 'Overpass';
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url('/fonts/overpass-latin.woff2') format('woff2');
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+		U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+	color-scheme: light;
+	--ground: #fafaf7;
+	--ground-2: #f0efe9;
+	--ink: #1a1a1a;
+	--ink-2: #56554f;
+	--hair: rgb(26 26 26 / 0.14);
+	--network: rgb(26 26 26 / 0.16);
+	/* Reserved for "check this route". Never used for anything else. */
+	--attention: #9b1fa0;
+	--attention-soft: rgb(155 31 160 / 0.1);
+	--danger: #b3261e;
+	--ok: #2e7d4f;
+
+	--red: #d33a2c;
+	--yellow: #efb82a;
+	--green: #2e8b4e;
+	--blue: #2563c9;
+	--black: #1a1a1a;
+	--casing: var(--ground);
+
+	--font: 'Overpass', system-ui, sans-serif;
+	--text-xs: 0.8125rem;
+	--text-sm: 0.9375rem;
+	--text-md: 1.0625rem;
+	--text-lg: 1.25rem;
+	--text-xl: 1.5rem;
+	--text-2xl: 2.125rem;
+	--text-3xl: 2.75rem;
+
+	--keyline: 1.5px solid var(--ink);
+	--radius: 12px;
+	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+	--safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		color-scheme: dark;
+		--ground: #1a1a1a;
+		--ground-2: #252523;
+		--ink: #f2f1ec;
+		--ink-2: #aeada5;
+		--hair: rgb(242 241 236 / 0.16);
+		--network: rgb(242 241 236 / 0.2);
+		--attention: #e27be6;
+		--attention-soft: rgb(226 123 230 / 0.14);
+		--danger: #ff8a80;
+		--ok: #7ccf9a;
+		--red: #e0503f;
+		--yellow: #f2c443;
+		--green: #3fa564;
+		--blue: #4c86e8;
+		--black: #0a0a0a;
+		--casing: #f2f1ec;
+	}
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	font-family: var(--font);
+	font-size: 100%;
+	line-height: 1.45;
+	background: var(--ground);
+	color: var(--ink);
+	-webkit-text-size-adjust: 100%;
+	-webkit-tap-highlight-color: transparent;
+	font-variant-numeric: tabular-nums;
+}
+
+body {
+	margin: 0;
+	min-height: 100dvh;
+}
+
+h1,
+h2,
+h3,
+p {
+	margin: 0;
+}
+
+h1 {
+	font-size: var(--text-2xl);
+	line-height: 1.1;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	text-wrap: balance;
+}
+
+h2 {
+	font-size: var(--text-lg);
+	line-height: 1.2;
+	font-weight: 700;
+}
+
+::selection {
+	background: var(--ink);
+	color: var(--ground);
+}
+
+:focus-visible {
+	outline: 2.5px solid var(--ink);
+	outline-offset: 3px;
+	border-radius: 6px;
+}
+
+a {
+	color: inherit;
+	text-underline-offset: 0.2em;
+	text-decoration-thickness: 1.5px;
+}
+
+button {
+	font: inherit;
+	color: inherit;
+}
+
+input {
+	font: inherit;
+	color: inherit;
+	caret-color: var(--ink);
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+/* Buttons: pills with a keyline, the primary one filled with ink. */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	min-height: 3.25rem;
+	padding: 0 1.5rem;
+	border-radius: 999px;
+	border: var(--keyline);
+	background: transparent;
+	font-size: var(--text-md);
+	font-weight: 700;
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		transform 160ms var(--ease-out),
+		background-color 160ms var(--ease-out);
+}
+.btn:hover {
+	background: var(--ground-2);
+}
+.btn:active {
+	transform: scale(0.97);
+}
+.btn:disabled,
+.btn[aria-disabled='true'] {
+	opacity: 0.4;
+	cursor: not-allowed;
+	transform: none;
+}
+.btn-primary {
+	background: var(--ink);
+	color: var(--ground);
+}
+.btn-primary:hover {
+	background: color-mix(in srgb, var(--ink) 86%, var(--ground));
+}
+.btn-quiet {
+	border-color: transparent;
+	min-height: 2.75rem;
+	padding: 0 0.75rem;
+}
+.btn svg {
+	width: 1.25rem;
+	height: 1.25rem;
+	flex: none;
+}
+
+.screen {
+	max-width: 40rem;
+	margin: 0 auto;
+	padding: 1.25rem 1.25rem calc(7rem + var(--safe-bottom));
+	min-height: 100dvh;
+}
+
+.topbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	min-height: 2.75rem;
+	margin-bottom: 1.5rem;
+	font-size: var(--text-sm);
+	color: var(--ink-2);
+}
+
+.dock {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	padding: 1rem 1.25rem calc(1rem + var(--safe-bottom));
+	background: var(--ground);
+	border-top: 1.5px solid var(--hair);
+	display: flex;
+	justify-content: center;
+	z-index: 10;
+}
+.dock > * {
+	width: 100%;
+	max-width: 37.5rem;
+}
+
+.muted {
+	color: var(--ink-2);
+}
+
+/* Overpass's middle dot has uneven sidebearings, so separators are drawn instead. */
+.sep {
+	display: inline-block;
+	width: 0.25em;
+	height: 0.25em;
+	margin: 0 0.45em 0.2em;
+	border-radius: 50%;
+	background: currentColor;
+	vertical-align: middle;
+	opacity: 0.7;
+}
+
+.topbar > .btn-quiet:first-child {
+	margin-left: -0.75rem;
+}
+
+.toolbar > .btn-quiet:last-child {
+	margin-right: -0.75rem;
+}
+
+/* Landscape phones: there is no room for a pinned dock, so it joins the page flow. */
+@media (max-height: 520px) {
+	.dock {
+		position: static;
+		background: var(--ground);
+	}
+	.screen {
+		padding-bottom: 1rem;
+	}
+	h1 {
+		font-size: var(--text-xl);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
+	}
+}

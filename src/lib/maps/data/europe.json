@@ -1,0 +1,1619 @@
+{
+	"id": "europe",
+	"name": "Europe",
+	"unverified": true,
+	"board": {
+		"aspect": 1.5
+	},
+	"cities": [
+		{
+			"id": "amsterdam",
+			"name": "Amsterdam",
+			"aliases": [],
+			"position": {
+				"x": 0.2982,
+				"y": 0.3434
+			}
+		},
+		{
+			"id": "angora",
+			"name": "Angora",
+			"aliases": ["Ankara"],
+			"position": {
+				"x": 0.8073,
+				"y": 0.8151
+			}
+		},
+		{
+			"id": "athina",
+			"name": "Athina",
+			"aliases": ["Athens"],
+			"position": {
+				"x": 0.64,
+				"y": 0.8868
+			}
+		},
+		{
+			"id": "barcelona",
+			"name": "Barcelona",
+			"aliases": [],
+			"position": {
+				"x": 0.2491,
+				"y": 0.7585
+			}
+		},
+		{
+			"id": "berlin",
+			"name": "Berlin",
+			"aliases": [],
+			"position": {
+				"x": 0.4527,
+				"y": 0.3396
+			}
+		},
+		{
+			"id": "brest",
+			"name": "Brest",
+			"aliases": [],
+			"position": {
+				"x": 0.1273,
+				"y": 0.4943
+			}
+		},
+		{
+			"id": "brindisi",
+			"name": "Brindisi",
+			"aliases": [],
+			"position": {
+				"x": 0.5345,
+				"y": 0.7887
+			}
+		},
+		{
+			"id": "bruxelles",
+			"name": "Bruxelles",
+			"aliases": ["Brussels"],
+			"position": {
+				"x": 0.2882,
+				"y": 0.4019
+			}
+		},
+		{
+			"id": "bucuresti",
+			"name": "Bucuresti",
+			"aliases": ["Bucharest"],
+			"position": {
+				"x": 0.6836,
+				"y": 0.6453
+			}
+		},
+		{
+			"id": "budapest",
+			"name": "Budapest",
+			"aliases": [],
+			"position": {
+				"x": 0.5545,
+				"y": 0.5283
+			}
+		},
+		{
+			"id": "cadiz",
+			"name": "Cadiz",
+			"aliases": [],
+			"position": {
+				"x": 0.0945,
+				"y": 0.9434
+			}
+		},
+		{
+			"id": "constantinople",
+			"name": "Constantinople",
+			"aliases": ["Istanbul"],
+			"position": {
+				"x": 0.7364,
+				"y": 0.7736
+			}
+		},
+		{
+			"id": "danzig",
+			"name": "Danzig",
+			"aliases": ["Gdansk"],
+			"position": {
+				"x": 0.5473,
+				"y": 0.2698
+			}
+		},
+		{
+			"id": "dieppe",
+			"name": "Dieppe",
+			"aliases": [],
+			"position": {
+				"x": 0.2291,
+				"y": 0.4377
+			}
+		},
+		{
+			"id": "edinburgh",
+			"name": "Edinburgh",
+			"aliases": [],
+			"position": {
+				"x": 0.1509,
+				"y": 0.2094
+			}
+		},
+		{
+			"id": "erzurum",
+			"name": "Erzurum",
+			"aliases": [],
+			"position": {
+				"x": 0.96,
+				"y": 0.8151
+			}
+		},
+		{
+			"id": "essen",
+			"name": "Essen",
+			"aliases": [],
+			"position": {
+				"x": 0.3364,
+				"y": 0.3792
+			}
+		},
+		{
+			"id": "frankfurt",
+			"name": "Frankfurt",
+			"aliases": [],
+			"position": {
+				"x": 0.3673,
+				"y": 0.4302
+			}
+		},
+		{
+			"id": "kharkov",
+			"name": "Kharkov",
+			"aliases": ["Kharkiv"],
+			"position": {
+				"x": 0.8673,
+				"y": 0.434
+			}
+		},
+		{
+			"id": "kobenhavn",
+			"name": "Kobenhavn",
+			"aliases": ["Copenhagen"],
+			"position": {
+				"x": 0.4382,
+				"y": 0.2189
+			}
+		},
+		{
+			"id": "kyiv",
+			"name": "Kyiv",
+			"aliases": ["Kiev"],
+			"position": {
+				"x": 0.7636,
+				"y": 0.417
+			}
+		},
+		{
+			"id": "lisboa",
+			"name": "Lisboa",
+			"aliases": ["Lisbon"],
+			"position": {
+				"x": 0.0436,
+				"y": 0.8604
+			}
+		},
+		{
+			"id": "london",
+			"name": "London",
+			"aliases": [],
+			"position": {
+				"x": 0.2073,
+				"y": 0.3774
+			}
+		},
+		{
+			"id": "madrid",
+			"name": "Madrid",
+			"aliases": [],
+			"position": {
+				"x": 0.1418,
+				"y": 0.7962
+			}
+		},
+		{
+			"id": "marseille",
+			"name": "Marseille",
+			"aliases": [],
+			"position": {
+				"x": 0.3073,
+				"y": 0.6868
+			}
+		},
+		{
+			"id": "moskva",
+			"name": "Moskva",
+			"aliases": ["Moscow"],
+			"position": {
+				"x": 0.8927,
+				"y": 0.217
+			}
+		},
+		{
+			"id": "munchen",
+			"name": "Munchen",
+			"aliases": ["Munich"],
+			"position": {
+				"x": 0.42,
+				"y": 0.5057
+			}
+		},
+		{
+			"id": "palermo",
+			"name": "Palermo",
+			"aliases": [],
+			"position": {
+				"x": 0.4527,
+				"y": 0.883
+			}
+		},
+		{
+			"id": "pamplona",
+			"name": "Pamplona",
+			"aliases": [],
+			"position": {
+				"x": 0.18,
+				"y": 0.7057
+			}
+		},
+		{
+			"id": "paris",
+			"name": "Paris",
+			"aliases": [],
+			"position": {
+				"x": 0.2518,
+				"y": 0.4774
+			}
+		},
+		{
+			"id": "petrograd",
+			"name": "Petrograd",
+			"aliases": ["St Petersburg", "Saint Petersburg"],
+			"position": {
+				"x": 0.76,
+				"y": 0.0604
+			}
+		},
+		{
+			"id": "riga",
+			"name": "Riga",
+			"aliases": [],
+			"position": {
+				"x": 0.6473,
+				"y": 0.1717
+			}
+		},
+		{
+			"id": "roma",
+			"name": "Roma",
+			"aliases": ["Rome"],
+			"position": {
+				"x": 0.4364,
+				"y": 0.7396
+			}
+		},
+		{
+			"id": "rostov",
+			"name": "Rostov",
+			"aliases": [],
+			"position": {
+				"x": 0.9309,
+				"y": 0.5396
+			}
+		},
+		{
+			"id": "sarajevo",
+			"name": "Sarajevo",
+			"aliases": [],
+			"position": {
+				"x": 0.5436,
+				"y": 0.666
+			}
+		},
+		{
+			"id": "sevastopol",
+			"name": "Sevastopol",
+			"aliases": [],
+			"position": {
+				"x": 0.8182,
+				"y": 0.6377
+			}
+		},
+		{
+			"id": "smolensk",
+			"name": "Smolensk",
+			"aliases": [],
+			"position": {
+				"x": 0.7909,
+				"y": 0.2528
+			}
+		},
+		{
+			"id": "smyrna",
+			"name": "Smyrna",
+			"aliases": ["Izmir"],
+			"position": {
+				"x": 0.7018,
+				"y": 0.8717
+			}
+		},
+		{
+			"id": "sochi",
+			"name": "Sochi",
+			"aliases": [],
+			"position": {
+				"x": 0.9309,
+				"y": 0.6755
+			}
+		},
+		{
+			"id": "sofia",
+			"name": "Sofia",
+			"aliases": [],
+			"position": {
+				"x": 0.6327,
+				"y": 0.7094
+			}
+		},
+		{
+			"id": "stockholm",
+			"name": "Stockholm",
+			"aliases": [],
+			"position": {
+				"x": 0.5382,
+				"y": 0.083
+			}
+		},
+		{
+			"id": "venezia",
+			"name": "Venezia",
+			"aliases": ["Venice"],
+			"position": {
+				"x": 0.4327,
+				"y": 0.6075
+			}
+		},
+		{
+			"id": "wien",
+			"name": "Wien",
+			"aliases": ["Vienna"],
+			"position": {
+				"x": 0.5073,
+				"y": 0.5019
+			}
+		},
+		{
+			"id": "warszawa",
+			"name": "Warszawa",
+			"aliases": ["Warsaw"],
+			"position": {
+				"x": 0.5909,
+				"y": 0.3509
+			}
+		},
+		{
+			"id": "wilno",
+			"name": "Wilno",
+			"aliases": ["Vilnius"],
+			"position": {
+				"x": 0.6691,
+				"y": 0.2566
+			}
+		},
+		{
+			"id": "zagrab",
+			"name": "Zagrab",
+			"aliases": ["Zagreb"],
+			"position": {
+				"x": 0.5,
+				"y": 0.5925
+			}
+		},
+		{
+			"id": "zurich",
+			"name": "Zurich",
+			"aliases": [],
+			"position": {
+				"x": 0.3636,
+				"y": 0.5321
+			}
+		}
+	],
+	"routes": [
+		{
+			"id": "edinburgh-london-1",
+			"from": "edinburgh",
+			"to": "london",
+			"length": 4,
+			"color": "black",
+			"kind": "normal",
+			"doubleOf": "edinburgh-london-2"
+		},
+		{
+			"id": "edinburgh-london-2",
+			"from": "edinburgh",
+			"to": "london",
+			"length": 4,
+			"color": "orange",
+			"kind": "normal",
+			"doubleOf": "edinburgh-london-1"
+		},
+		{
+			"id": "london-amsterdam",
+			"from": "london",
+			"to": "amsterdam",
+			"length": 2,
+			"color": "gray",
+			"kind": "ferry",
+			"ferryLocomotives": 2
+		},
+		{
+			"id": "london-dieppe-1",
+			"from": "london",
+			"to": "dieppe",
+			"length": 2,
+			"color": "gray",
+			"kind": "ferry",
+			"ferryLocomotives": 1,
+			"doubleOf": "london-dieppe-2"
+		},
+		{
+			"id": "london-dieppe-2",
+			"from": "london",
+			"to": "dieppe",
+			"length": 2,
+			"color": "gray",
+			"kind": "ferry",
+			"ferryLocomotives": 1,
+			"doubleOf": "london-dieppe-1"
+		},
+		{
+			"id": "amsterdam-bruxelles",
+			"from": "amsterdam",
+			"to": "bruxelles",
+			"length": 1,
+			"color": "black",
+			"kind": "normal"
+		},
+		{
+			"id": "amsterdam-essen",
+			"from": "amsterdam",
+			"to": "essen",
+			"length": 3,
+			"color": "yellow",
+			"kind": "normal"
+		},
+		{
+			"id": "amsterdam-frankfurt",
+			"from": "amsterdam",
+			"to": "frankfurt",
+			"length": 2,
+			"color": "white",
+			"kind": "normal"
+		},
+		{
+			"id": "bruxelles-dieppe",
+			"from": "bruxelles",
+			"to": "dieppe",
+			"length": 2,
+			"color": "green",
+			"kind": "normal"
+		},
+		{
+			"id": "bruxelles-paris-1",
+			"from": "bruxelles",
+			"to": "paris",
+			"length": 2,
+			"color": "yellow",
+			"kind": "normal",
+			"doubleOf": "bruxelles-paris-2"
+		},
+		{
+			"id": "bruxelles-paris-2",
+			"from": "bruxelles",
+			"to": "paris",
+			"length": 2,
+			"color": "red",
+			"kind": "normal",
+			"doubleOf": "bruxelles-paris-1"
+		},
+		{
+			"id": "bruxelles-frankfurt",
+			"from": "bruxelles",
+			"to": "frankfurt",
+			"length": 2,
+			"color": "blue",
+			"kind": "normal"
+		},
+		{
+			"id": "dieppe-brest",
+			"from": "dieppe",
+			"to": "brest",
+			"length": 2,
+			"color": "orange",
+			"kind": "normal"
+		},
+		{
+			"id": "dieppe-paris",
+			"from": "dieppe",
+			"to": "paris",
+			"length": 1,
+			"color": "pink",
+			"kind": "normal"
+		},
+		{
+			"id": "brest-paris",
+			"from": "brest",
+			"to": "paris",
+			"length": 3,
+			"color": "black",
+			"kind": "normal"
+		},
+		{
+			"id": "brest-pamplona",
+			"from": "brest",
+			"to": "pamplona",
+			"length": 4,
+			"color": "pink",
+			"kind": "normal"
+		},
+		{
+			"id": "paris-pamplona-1",
+			"from": "paris",
+			"to": "pamplona",
+			"length": 4,
+			"color": "blue",
+			"kind": "normal",
+			"doubleOf": "paris-pamplona-2"
+		},
+		{
+			"id": "paris-pamplona-2",
+			"from": "paris",
+			"to": "pamplona",
+			"length": 4,
+			"color": "green",
+			"kind": "normal",
+			"doubleOf": "paris-pamplona-1"
+		},
+		{
+			"id": "paris-marseille",
+			"from": "paris",
+			"to": "marseille",
+			"length": 4,
+			"color": "gray",
+			"kind": "normal"
+		},
+		{
+			"id": "paris-zurich",
+			"from": "paris",
+			"to": "zurich",
+			"length": 3,
+			"color": "gray",
+			"kind": "tunnel"
+		},
+		{
+			"id": "paris-frankfurt-1",
+			"from": "paris",
+			"to": "frankfurt",
+			"length": 3,
+			"color": "white",
+			"kind": "normal",
+			"doubleOf": "paris-frankfurt-2"
+		},
+		{
+			"id": "paris-frankfurt-2",
+			"from": "paris",
+			"to": "frankfurt",
+			"length": 3,
+			"color": "orange",
+			"kind": "normal",
+			"doubleOf": "paris-frankfurt-1"
+		},
+		{
+			"id": "pamplona-madrid-1",
+			"from": "pamplona",
+			"to": "madrid",
+			"length": 3,
+			"color": "black",
+			"kind": "tunnel",
+			"doubleOf": "pamplona-madrid-2"
+		},
+		{
+			"id": "pamplona-madrid-2",
+			"from": "pamplona",
+			"to": "madrid",
+			"length": 3,
+			"color": "white",
+			"kind": "tunnel",
+			"doubleOf": "pamplona-madrid-1"
+		},
+		{
+			"id": "pamplona-barcelona",
+			"from": "pamplona",
+			"to": "barcelona",
+			"length": 2,
+			"color": "gray",
+			"kind": "tunnel"
+		},
+		{
+			"id": "pamplona-marseille",
+			"from": "pamplona",
+			"to": "marseille",
+			"length": 4,
+			"color": "red",
+			"kind": "normal"
+		},
+		{
+			"id": "madrid-lisboa",
+			"from": "madrid",
+			"to": "lisboa",
+			"length": 3,
+			"color": "pink",
+			"kind": "normal"
+		},
+		{
+			"id": "madrid-cadiz",
+			"from": "madrid",
+			"to": "cadiz",
+			"length": 3,
+			"color": "orange",
+			"kind": "normal"
+		},
+		{
+			"id": "madrid-barcelona",
+			"from": "madrid",
+			"to": "barcelona",
+			"length": 2,
+			"color": "yellow",
+			"kind": "normal"
+		},
+		{
+			"id": "lisboa-cadiz",
+			"from": "lisboa",
+			"to": "cadiz",
+			"length": 2,
+			"color": "blue",
+			"kind": "normal"
+		},
+		{
+			"id": "barcelona-marseille",
+			"from": "barcelona",
+			"to": "marseille",
+			"length": 4,
+			"color": "gray",
+			"kind": "normal"
+		},
+		{
+			"id": "marseille-zurich",
+			"from": "marseille",
+			"to": "zurich",
+			"length": 2,
+			"color": "pink",
+			"kind": "tunnel"
+		},
+		{
+			"id": "marseille-roma",
+			"from": "marseille",
+			"to": "roma",
+			"length": 4,
+			"color": "gray",
+			"kind": "tunnel"
+		},
+		{
+			"id": "zurich-munchen",
+			"from": "zurich",
+			"to": "munchen",
+			"length": 2,
+			"color": "yellow",
+			"kind": "tunnel"
+		},
+		{
+			"id": "zurich-venezia",
+			"from": "zurich",
+			"to": "venezia",
+			"length": 2,
+			"color": "green",
+			"kind": "tunnel"
+		},
+		{
+			"id": "frankfurt-essen",
+			"from": "frankfurt",
+			"to": "essen",
+			"length": 2,
+			"color": "green",
+			"kind": "normal"
+		},
+		{
+			"id": "frankfurt-berlin-1",
+			"from": "frankfurt",
+			"to": "berlin",
+			"length": 3,
+			"color": "black",
+			"kind": "normal",
+			"doubleOf": "frankfurt-berlin-2"
+		},
+		{
+			"id": "frankfurt-berlin-2",
+			"from": "frankfurt",
+			"to": "berlin",
+			"length": 3,
+			"color": "red",
+			"kind": "normal",
+			"doubleOf": "frankfurt-berlin-1"
+		},
+		{
+			"id": "frankfurt-munchen",
+			"from": "frankfurt",
+			"to": "munchen",
+			"length": 2,
+			"color": "pink",
+			"kind": "normal"
+		},
+		{
+			"id": "essen-berlin",
+			"from": "essen",
+			"to": "berlin",
+			"length": 2,
+			"color": "blue",
+			"kind": "normal"
+		},
+		{
+			"id": "essen-kobenhavn-1",
+			"from": "essen",
+			"to": "kobenhavn",
+			"length": 3,
+			"color": "gray",
+			"kind": "ferry",
+			"ferryLocomotives": 1,
+			"doubleOf": "essen-kobenhavn-2"
+		},
+		{
+			"id": "essen-kobenhavn-2",
+			"from": "essen",
+			"to": "kobenhavn",
+			"length": 3,
+			"color": "gray",
+			"kind": "ferry",
+			"ferryLocomotives": 1,
+			"doubleOf": "essen-kobenhavn-1"
+		},
+		{
+			"id": "kobenhavn-stockholm-1",
+			"from": "kobenhavn",
+			"to": "stockholm",
+			"length": 3,
+			"color": "yellow",
+			"kind": "normal",
+			"doubleOf": "kobenhavn-stockholm-2"
+		},
+		{
+			"id": "kobenhavn-stockholm-2",
+			"from": "kobenhavn",
+			"to": "stockholm",
+			"length": 3,
+			"color": "white",
+			"kind": "normal",
+			"doubleOf": "kobenhavn-stockholm-1"
+		},
+		{
+			"id": "stockholm-petrograd",
+			"from": "stockholm",
+			"to": "petrograd",
+			"length": 8,
+			"color": "gray",
+			"kind": "tunnel"
+		},
+		{
+			"id": "berlin-danzig",
+			"from": "berlin",
+			"to": "danzig",
+			"length": 4,
+			"color": "gray",
+			"kind": "normal"
+		},
+		{
+			"id": "berlin-warszawa-1",
+			"from": "berlin",
+			"to": "warszawa",
+			"length": 4,
+			"color": "pink",
+			"kind": "normal",
+			"doubleOf": "berlin-warszawa-2"
+		},
+		{
+			"id": "berlin-warszawa-2",
+			"from": "berlin",
+			"to": "warszawa",
+			"length": 4,
+			"color": "yellow",
+			"kind": "normal",
+			"doubleOf": "berlin-warszawa-1"
+		},
+		{
+			"id": "berlin-wien",
+			"from": "berlin",
+			"to": "wien",
+			"length": 3,
+			"color": "green",
+			"kind": "normal"
+		},
+		{
+			"id": "munchen-wien",
+			"from": "munchen",
+			"to": "wien",
+			"length": 3,
+			"color": "orange",
+			"kind": "normal"
+		},
+		{
+			"id": "munchen-venezia",
+			"from": "munchen",
+			"to": "venezia",
+			"length": 2,
+			"color": "blue",
+			"kind": "tunnel"
+		},
+		{
+			"id": "venezia-roma",
+			"from": "venezia",
+			"to": "roma",
+			"length": 2,
+			"color": "black",
+			"kind": "normal"
+		},
+		{
+			"id": "venezia-zagrab",
+			"from": "venezia",
+			"to": "zagrab",
+			"length": 2,
+			"color": "gray",
+			"kind": "normal"
+		},
+		{
+			"id": "roma-brindisi",
+			"from": "roma",
+			"to": "brindisi",
+			"length": 2,
+			"color": "white",
+			"kind": "normal"
+		},
+		{
+			"id": "roma-palermo",
+			"from": "roma",
+			"to": "palermo",
+			"length": 4,
+			"color": "gray",
+			"kind": "ferry",
+			"ferryLocomotives": 1
+		},
+		{
+			"id": "brindisi-palermo",
+			"from": "brindisi",
+			"to": "palermo",
+			"length": 3,
+			"color": "gray",
+			"kind": "ferry",
+			"ferryLocomotives": 1
+		},
+		{
+			"id": "brindisi-athina",
+			"from": "brindisi",
+			"to": "athina",
+			"length": 4,
+			"color": "gray",
+			"kind": "ferry",
+			"ferryLocomotives": 1
+		},
+		{
+			"id": "wien-zagrab",
+			"from": "wien",
+			"to": "zagrab",
+			"length": 2,
+			"color": "gray",
+			"kind": "normal"
+		},
+		{
+			"id": "wien-budapest-1",
+			"from": "wien",
+			"to": "budapest",
+			"length": 1,
+			"color": "red",
+			"kind": "normal",
+			"doubleOf": "wien-budapest-2"
+		},
+		{
+			"id": "wien-budapest-2",
+			"from": "wien",
+			"to": "budapest",
+			"length": 1,
+			"color": "white",
+			"kind": "normal",
+			"doubleOf": "wien-budapest-1"
+		},
+		{
+			"id": "wien-warszawa",
+			"from": "wien",
+			"to": "warszawa",
+			"length": 4,
+			"color": "blue",
+			"kind": "normal"
+		},
+		{
+			"id": "zagrab-budapest",
+			"from": "zagrab",
+			"to": "budapest",
+			"length": 2,
+			"color": "orange",
+			"kind": "normal"
+		},
+		{
+			"id": "zagrab-sarajevo",
+			"from": "zagrab",
+			"to": "sarajevo",
+			"length": 3,
+			"color": "red",
+			"kind": "normal"
+		},
+		{
+			"id": "budapest-sarajevo",
+			"from": "budapest",
+			"to": "sarajevo",
+			"length": 3,
+			"color": "pink",
+			"kind": "normal"
+		},
+		{
+			"id": "budapest-kyiv",
+			"from": "budapest",
+			"to": "kyiv",
+			"length": 6,
+			"color": "gray",
+			"kind": "tunnel"
+		},
+		{
+			"id": "budapest-bucuresti",
+			"from": "budapest",
+			"to": "bucuresti",
+			"length": 4,
+			"color": "gray",
+			"kind": "tunnel"
+		},
+		{
+			"id": "sarajevo-sofia",
+			"from": "sarajevo",
+			"to": "sofia",
+			"length": 2,
+			"color": "gray",
+			"kind": "tunnel"
+		},
+		{
+			"id": "sarajevo-athina",
+			"from": "sarajevo",
+			"to": "athina",
+			"length": 4,
+			"color": "green",
+			"kind": "normal"
+		},
+		{
+			"id": "sofia-athina",
+			"from": "sofia",
+			"to": "athina",
+			"length": 3,
+			"color": "pink",
+			"kind": "normal"
+		},
+		{
+			"id": "sofia-bucuresti",
+			"from": "sofia",
+			"to": "bucuresti",
+			"length": 2,
+			"color": "gray",
+			"kind": "tunnel"
+		},
+		{
+			"id": "sofia-constantinople",
+			"from": "sofia",
+			"to": "constantinople",
+			"length": 3,
+			"color": "blue",
+			"kind": "normal"
+		},
+		{
+			"id": "athina-smyrna",
+			"from": "athina",
+			"to": "smyrna",
+			"length": 2,
+			"color": "gray",
+			"kind": "ferry",
+			"ferryLocomotives": 1
+		},
+		{
+			"id": "smyrna-constantinople",
+			"from": "smyrna",
+			"to": "constantinople",
+			"length": 2,
+			"color": "gray",
+			"kind": "tunnel"
+		},
+		{
+			"id": "smyrna-angora",
+			"from": "smyrna",
+			"to": "angora",
+			"length": 3,
+			"color": "orange",
+			"kind": "tunnel"
+		},
+		{
+			"id": "smyrna-palermo",
+			"from": "smyrna",
+			"to": "palermo",
+			"length": 6,
+			"color": "gray",
+			"kind": "ferry",
+			"ferryLocomotives": 2
+		},
+		{
+			"id": "constantinople-angora",
+			"from": "constantinople",
+			"to": "angora",
+			"length": 2,
+			"color": "gray",
+			"kind": "tunnel"
+		},
+		{
+			"id": "constantinople-bucuresti",
+			"from": "constantinople",
+			"to": "bucuresti",
+			"length": 3,
+			"color": "yellow",
+			"kind": "normal"
+		},
+		{
+			"id": "constantinople-sevastopol",
+			"from": "constantinople",
+			"to": "sevastopol",
+			"length": 4,
+			"color": "gray",
+			"kind": "ferry",
+			"ferryLocomotives": 2
+		},
+		{
+			"id": "angora-erzurum",
+			"from": "angora",
+			"to": "erzurum",
+			"length": 3,
+			"color": "black",
+			"kind": "normal"
+		},
+		{
+			"id": "erzurum-sochi",
+			"from": "erzurum",
+			"to": "sochi",
+			"length": 3,
+			"color": "red",
+			"kind": "tunnel"
+		},
+		{
+			"id": "erzurum-sevastopol",
+			"from": "erzurum",
+			"to": "sevastopol",
+			"length": 4,
+			"color": "gray",
+			"kind": "ferry",
+			"ferryLocomotives": 2
+		},
+		{
+			"id": "sochi-sevastopol",
+			"from": "sochi",
+			"to": "sevastopol",
+			"length": 2,
+			"color": "gray",
+			"kind": "ferry",
+			"ferryLocomotives": 1
+		},
+		{
+			"id": "sochi-rostov",
+			"from": "sochi",
+			"to": "rostov",
+			"length": 2,
+			"color": "gray",
+			"kind": "normal"
+		},
+		{
+			"id": "bucuresti-sevastopol",
+			"from": "bucuresti",
+			"to": "sevastopol",
+			"length": 4,
+			"color": "white",
+			"kind": "normal"
+		},
+		{
+			"id": "bucuresti-kyiv",
+			"from": "bucuresti",
+			"to": "kyiv",
+			"length": 4,
+			"color": "gray",
+			"kind": "normal"
+		},
+		{
+			"id": "sevastopol-rostov",
+			"from": "sevastopol",
+			"to": "rostov",
+			"length": 4,
+			"color": "gray",
+			"kind": "normal"
+		},
+		{
+			"id": "rostov-kharkov",
+			"from": "rostov",
+			"to": "kharkov",
+			"length": 2,
+			"color": "green",
+			"kind": "normal"
+		},
+		{
+			"id": "kharkov-kyiv",
+			"from": "kharkov",
+			"to": "kyiv",
+			"length": 4,
+			"color": "gray",
+			"kind": "normal"
+		},
+		{
+			"id": "kharkov-moskva",
+			"from": "kharkov",
+			"to": "moskva",
+			"length": 4,
+			"color": "gray",
+			"kind": "normal"
+		},
+		{
+			"id": "kyiv-smolensk",
+			"from": "kyiv",
+			"to": "smolensk",
+			"length": 3,
+			"color": "red",
+			"kind": "normal"
+		},
+		{
+			"id": "kyiv-wilno",
+			"from": "kyiv",
+			"to": "wilno",
+			"length": 2,
+			"color": "gray",
+			"kind": "normal"
+		},
+		{
+			"id": "kyiv-warszawa",
+			"from": "kyiv",
+			"to": "warszawa",
+			"length": 4,
+			"color": "gray",
+			"kind": "normal"
+		},
+		{
+			"id": "warszawa-wilno",
+			"from": "warszawa",
+			"to": "wilno",
+			"length": 3,
+			"color": "red",
+			"kind": "normal"
+		},
+		{
+			"id": "warszawa-danzig",
+			"from": "warszawa",
+			"to": "danzig",
+			"length": 2,
+			"color": "gray",
+			"kind": "normal"
+		},
+		{
+			"id": "danzig-riga",
+			"from": "danzig",
+			"to": "riga",
+			"length": 3,
+			"color": "black",
+			"kind": "normal"
+		},
+		{
+			"id": "riga-wilno",
+			"from": "riga",
+			"to": "wilno",
+			"length": 4,
+			"color": "green",
+			"kind": "normal"
+		},
+		{
+			"id": "riga-petrograd",
+			"from": "riga",
+			"to": "petrograd",
+			"length": 4,
+			"color": "gray",
+			"kind": "normal"
+		},
+		{
+			"id": "wilno-petrograd",
+			"from": "wilno",
+			"to": "petrograd",
+			"length": 4,
+			"color": "blue",
+			"kind": "normal"
+		},
+		{
+			"id": "wilno-smolensk",
+			"from": "wilno",
+			"to": "smolensk",
+			"length": 3,
+			"color": "yellow",
+			"kind": "normal"
+		},
+		{
+			"id": "smolensk-moskva",
+			"from": "smolensk",
+			"to": "moskva",
+			"length": 2,
+			"color": "orange",
+			"kind": "normal"
+		},
+		{
+			"id": "moskva-petrograd",
+			"from": "moskva",
+			"to": "petrograd",
+			"length": 4,
+			"color": "white",
+			"kind": "normal"
+		}
+	],
+	"tickets": [
+		{
+			"id": "amsterdam-pamplona",
+			"from": "amsterdam",
+			"to": "pamplona",
+			"points": 7,
+			"deck": "short"
+		},
+		{
+			"id": "amsterdam-wilno",
+			"from": "amsterdam",
+			"to": "wilno",
+			"points": 12,
+			"deck": "short"
+		},
+		{
+			"id": "angora-kharkov",
+			"from": "angora",
+			"to": "kharkov",
+			"points": 10,
+			"deck": "short"
+		},
+		{
+			"id": "athina-angora",
+			"from": "athina",
+			"to": "angora",
+			"points": 5,
+			"deck": "short"
+		},
+		{
+			"id": "athina-wilno",
+			"from": "athina",
+			"to": "wilno",
+			"points": 11,
+			"deck": "short"
+		},
+		{
+			"id": "barcelona-bruxelles",
+			"from": "barcelona",
+			"to": "bruxelles",
+			"points": 8,
+			"deck": "short"
+		},
+		{
+			"id": "barcelona-munchen",
+			"from": "barcelona",
+			"to": "munchen",
+			"points": 8,
+			"deck": "short"
+		},
+		{
+			"id": "berlin-bucuresti",
+			"from": "berlin",
+			"to": "bucuresti",
+			"points": 8,
+			"deck": "short"
+		},
+		{
+			"id": "berlin-moskva",
+			"from": "berlin",
+			"to": "moskva",
+			"points": 12,
+			"deck": "short"
+		},
+		{
+			"id": "berlin-roma",
+			"from": "berlin",
+			"to": "roma",
+			"points": 9,
+			"deck": "short"
+		},
+		{
+			"id": "brest-marseille",
+			"from": "brest",
+			"to": "marseille",
+			"points": 7,
+			"deck": "short"
+		},
+		{
+			"id": "brest-venezia",
+			"from": "brest",
+			"to": "venezia",
+			"points": 8,
+			"deck": "short"
+		},
+		{
+			"id": "bruxelles-danzig",
+			"from": "bruxelles",
+			"to": "danzig",
+			"points": 9,
+			"deck": "short"
+		},
+		{
+			"id": "budapest-sofia",
+			"from": "budapest",
+			"to": "sofia",
+			"points": 5,
+			"deck": "short"
+		},
+		{
+			"id": "edinburgh-paris",
+			"from": "edinburgh",
+			"to": "paris",
+			"points": 7,
+			"deck": "short"
+		},
+		{
+			"id": "essen-kyiv",
+			"from": "essen",
+			"to": "kyiv",
+			"points": 10,
+			"deck": "short"
+		},
+		{
+			"id": "frankfurt-kobenhavn",
+			"from": "frankfurt",
+			"to": "kobenhavn",
+			"points": 5,
+			"deck": "short"
+		},
+		{
+			"id": "frankfurt-smolensk",
+			"from": "frankfurt",
+			"to": "smolensk",
+			"points": 13,
+			"deck": "short"
+		},
+		{
+			"id": "kyiv-petrograd",
+			"from": "kyiv",
+			"to": "petrograd",
+			"points": 6,
+			"deck": "short"
+		},
+		{
+			"id": "kyiv-sochi",
+			"from": "kyiv",
+			"to": "sochi",
+			"points": 8,
+			"deck": "short"
+		},
+		{
+			"id": "london-berlin",
+			"from": "london",
+			"to": "berlin",
+			"points": 7,
+			"deck": "short"
+		},
+		{
+			"id": "london-wien",
+			"from": "london",
+			"to": "wien",
+			"points": 10,
+			"deck": "short"
+		},
+		{
+			"id": "madrid-dieppe",
+			"from": "madrid",
+			"to": "dieppe",
+			"points": 8,
+			"deck": "short"
+		},
+		{
+			"id": "madrid-zurich",
+			"from": "madrid",
+			"to": "zurich",
+			"points": 8,
+			"deck": "short"
+		},
+		{
+			"id": "marseille-essen",
+			"from": "marseille",
+			"to": "essen",
+			"points": 8,
+			"deck": "short"
+		},
+		{
+			"id": "palermo-constantinople",
+			"from": "palermo",
+			"to": "constantinople",
+			"points": 8,
+			"deck": "short"
+		},
+		{
+			"id": "paris-wien",
+			"from": "paris",
+			"to": "wien",
+			"points": 8,
+			"deck": "short"
+		},
+		{
+			"id": "paris-zagrab",
+			"from": "paris",
+			"to": "zagrab",
+			"points": 7,
+			"deck": "short"
+		},
+		{
+			"id": "riga-bucuresti",
+			"from": "riga",
+			"to": "bucuresti",
+			"points": 10,
+			"deck": "short"
+		},
+		{
+			"id": "roma-smyrna",
+			"from": "roma",
+			"to": "smyrna",
+			"points": 8,
+			"deck": "short"
+		},
+		{
+			"id": "rostov-erzurum",
+			"from": "rostov",
+			"to": "erzurum",
+			"points": 5,
+			"deck": "short"
+		},
+		{
+			"id": "sarajevo-sevastopol",
+			"from": "sarajevo",
+			"to": "sevastopol",
+			"points": 8,
+			"deck": "short"
+		},
+		{
+			"id": "smolensk-rostov",
+			"from": "smolensk",
+			"to": "rostov",
+			"points": 8,
+			"deck": "short"
+		},
+		{
+			"id": "sofia-smyrna",
+			"from": "sofia",
+			"to": "smyrna",
+			"points": 5,
+			"deck": "short"
+		},
+		{
+			"id": "stockholm-wien",
+			"from": "stockholm",
+			"to": "wien",
+			"points": 11,
+			"deck": "short"
+		},
+		{
+			"id": "venezia-constantinople",
+			"from": "venezia",
+			"to": "constantinople",
+			"points": 10,
+			"deck": "short"
+		},
+		{
+			"id": "warszawa-smolensk",
+			"from": "warszawa",
+			"to": "smolensk",
+			"points": 6,
+			"deck": "short"
+		},
+		{
+			"id": "zagrab-brindisi",
+			"from": "zagrab",
+			"to": "brindisi",
+			"points": 6,
+			"deck": "short"
+		},
+		{
+			"id": "zurich-brindisi",
+			"from": "zurich",
+			"to": "brindisi",
+			"points": 6,
+			"deck": "short"
+		},
+		{
+			"id": "zurich-budapest",
+			"from": "zurich",
+			"to": "budapest",
+			"points": 6,
+			"deck": "short"
+		},
+		{
+			"id": "kobenhavn-erzurum",
+			"from": "kobenhavn",
+			"to": "erzurum",
+			"points": 21,
+			"deck": "long"
+		},
+		{
+			"id": "lisboa-danzig",
+			"from": "lisboa",
+			"to": "danzig",
+			"points": 20,
+			"deck": "long"
+		},
+		{
+			"id": "palermo-moskva",
+			"from": "palermo",
+			"to": "moskva",
+			"points": 20,
+			"deck": "long"
+		},
+		{
+			"id": "cadiz-stockholm",
+			"from": "cadiz",
+			"to": "stockholm",
+			"points": 21,
+			"deck": "long"
+		},
+		{
+			"id": "brest-petrograd",
+			"from": "brest",
+			"to": "petrograd",
+			"points": 20,
+			"deck": "long"
+		},
+		{
+			"id": "edinburgh-athina",
+			"from": "edinburgh",
+			"to": "athina",
+			"points": 21,
+			"deck": "long"
+		}
+	],
+	"rules": {
+		"trainsPerPlayer": 45,
+		"routePoints": {
+			"1": 1,
+			"2": 2,
+			"3": 4,
+			"4": 7,
+			"6": 15,
+			"8": 21
+		},
+		"longestRouteBonus": 10,
+		"stations": {
+			"count": 3,
+			"pointsPerUnused": 4
+		},
+		"doubleRoutesMinPlayers": 4
+	}
+}

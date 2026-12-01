@@ -1,0 +1,16 @@
+{
+	"name": "Ticket to Ride Calculator",
+	"short_name": "TTR Score",
+	"description": "Score a finished Ticket to Ride board with your phone camera.",
+	"start_url": "/",
+	"scope": "/",
+	"display": "standalone",
+	"orientation": "any",
+	"background_color": "#fafaf7",
+	"theme_color": "#fafaf7",
+	"icons": [
+		{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" },
+		{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+		{ "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+	]
+}
