@@ -5,7 +5,7 @@ Point your phone at a finished Ticket to Ride board and get every player's final
 Unofficial fan-made tool.
 Ticket to Ride is a trademark of Days of Wonder.
 
-Live at https://tickettoride.nilaygautam.com.
+It will be hosted at https://tickettoride.nilaygautam.com (not live yet).
 
 ## Specs
 

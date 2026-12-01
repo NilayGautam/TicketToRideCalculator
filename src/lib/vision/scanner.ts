@@ -35,6 +35,8 @@ export type ScanFrameResult = {
 	/** Fraction of routes above the confidence threshold. */
 	confidentShare: number;
 	sharpness: number;
+	/** White balance and exposure gains applied to this frame's samples. */
+	gains: Rgb;
 };
 
 export type ScannerOptions = {
@@ -119,7 +121,8 @@ export class Scanner {
 			boardToImage,
 			detections: combined,
 			confidentShare,
-			sharpness: sharp
+			sharpness: sharp,
+			gains
 		};
 	}
 
@@ -130,7 +133,15 @@ export class Scanner {
 		detections: RouteDetection[],
 		sharp: number
 	): ScanFrameResult {
-		return { status, quad, boardToImage, detections, confidentShare: 0, sharpness: sharp };
+		return {
+			status,
+			quad,
+			boardToImage,
+			detections,
+			confidentShare: 0,
+			sharpness: sharp,
+			gains: [1, 1, 1]
+		};
 	}
 }
 

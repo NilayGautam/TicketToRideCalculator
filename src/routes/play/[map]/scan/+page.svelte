@@ -4,11 +4,13 @@
 	import { onDestroy, onMount } from 'svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import PlayerBadge from '#lib/components/PlayerBadge.svelte';
+	import RouteBadge from '#lib/components/RouteBadge.svelte';
 	import { game } from '#lib/game.svelte.js';
 	import { routeLine } from '#lib/maps/layout.js';
 	import { PLAYER_INFO, type PlayerColor } from '#lib/players.js';
 	import { guideQuad } from '#lib/vision/board.js';
 	import { sampleDisc, type RouteDetection } from '#lib/vision/classify.js';
+	import { applyGains, type Rgb } from '#lib/vision/color.js';
 	import {
 		applyHomography,
 		isConvexQuad,
@@ -46,6 +48,8 @@
 	let timer: ReturnType<typeof setTimeout> | null = null;
 	let wakeLock: { release(): Promise<void> } | null = null;
 	let frozen: ImageData | null = null;
+	let gains: Rgb = [1, 1, 1];
+	let destroyed = false;
 	const canvas = typeof document !== 'undefined' ? document.createElement('canvas') : null;
 	const ctx = canvas?.getContext('2d', { willReadFrequently: true }) ?? null;
 
@@ -93,7 +97,10 @@
 		void startCamera();
 	});
 
-	onDestroy(stop);
+	onDestroy(() => {
+		destroyed = true;
+		stop();
+	});
 
 	async function startCamera() {
 		mode = 'starting';
@@ -104,7 +111,7 @@
 			return;
 		}
 		try {
-			stream = await navigator.mediaDevices.getUserMedia({
+			const media = await navigator.mediaDevices.getUserMedia({
 				audio: false,
 				video: {
 					facingMode: { ideal: 'environment' },
@@ -112,15 +119,28 @@
 					height: { ideal: 1080 }
 				}
 			});
+			if (destroyed) {
+				media.getTracks().forEach((t) => t.stop());
+				return;
+			}
+			stream = media;
 			video.srcObject = stream;
 			await video.play();
+			if (destroyed) return;
 			mode = 'live';
 			const nav = navigator as Navigator & {
 				wakeLock?: { request(type: 'screen'): Promise<{ release(): Promise<void> }> };
 			};
-			wakeLock = (await nav.wakeLock?.request('screen').catch(() => null)) ?? null;
+			const lock = (await nav.wakeLock?.request('screen').catch(() => null)) ?? null;
+			if (destroyed) {
+				void lock?.release().catch(() => {});
+				return;
+			}
+			wakeLock = lock;
 			tick();
 		} catch (err) {
+			stop();
+			if (destroyed) return;
 			const name = err instanceof DOMException ? err.name : '';
 			cameraError = name === 'NotAllowedError' || name === 'SecurityError' ? 'denied' : 'failed';
 			mode = 'error';
@@ -156,6 +176,7 @@
 			status = result.status;
 			quad = result.quad;
 			boardToImage = result.boardToImage;
+			gains = result.gains;
 			detections = result.detections;
 			confidentShare = result.confidentShare;
 			if (result.status === 'ready') {
@@ -171,11 +192,15 @@
 		mode = 'capturing';
 		navigator.vibrate?.(40);
 		const full = source ?? grab(4096);
-		if (!full || !canvas || !ctx) return;
+		if (!full || !canvas || !ctx) {
+			resume();
+			return;
+		}
 		canvas.width = full.width;
 		canvas.height = full.height;
 		ctx.putImageData(full, 0, 0);
 		const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/jpeg', 0.85));
+		if (destroyed) return;
 		const sx = full.width / frameSize.width;
 		const sy = full.height / frameSize.height;
 		game.applyDetections(found);
@@ -214,6 +239,7 @@
 	}
 
 	function resume() {
+		if (timer) clearTimeout(timer);
 		if (frozenUrl) URL.revokeObjectURL(frozenUrl);
 		frozenUrl = null;
 		frozen = null;
@@ -253,7 +279,8 @@
 			}
 		} else if (mode === 'calibrate') {
 			const color: PlayerColor = players[calibrateIndex];
-			game.setReference(color, sampleDisc(frozen, p.x, p.y, Math.max(3, frameSize.width / 160)));
+			const sample = sampleDisc(frozen, p.x, p.y, Math.max(3, frameSize.width / 160));
+			game.setReference(color, applyGains(sample, gains));
 			nextCalibration();
 		}
 	}
@@ -280,6 +307,8 @@
 			};
 		});
 	});
+	const badgeSize = (s: { a: Point; b: Point }) =>
+		Math.min(frameSize.width / 50, Math.hypot(s.b.x - s.a.x, s.b.y - s.a.y) * 0.45);
 	const points = (q: Point[]) => q.map((p) => `${p.x},${p.y}`).join(' ');
 </script>
 
@@ -330,6 +359,16 @@
 					{/if}
 					{#if s.detection && s.detection.confidence < 0.5}
 						<line x1={s.a.x} y1={s.a.y} x2={s.b.x} y2={s.b.y} class="unsure" />
+					{/if}
+				{/each}
+				{#each routeSegments as s (s.id)}
+					{#if s.detection?.color}
+						<RouteBadge
+							x={(s.a.x + s.b.x) / 2}
+							y={(s.a.y + s.b.y) / 2}
+							size={badgeSize(s)}
+							color={s.detection.color}
+						/>
 					{/if}
 				{/each}
 			{/if}
@@ -437,6 +476,12 @@
 		visibility: hidden;
 	}
 	.overlay {
+		--red: #e0503f;
+		--yellow: #f2c443;
+		--green: #3fa564;
+		--blue: #4c86e8;
+		--black: #111;
+		--casing: #fff;
 		position: absolute;
 		inset: 0;
 		width: 100%;
@@ -470,23 +515,23 @@
 		vector-effect: non-scaling-stroke;
 	}
 	.det.casing {
-		stroke: #fff;
+		stroke: var(--casing);
 		stroke-width: 9;
 	}
 	.det[data-color='red'] {
-		stroke: #e0503f;
+		stroke: var(--red);
 	}
 	.det[data-color='yellow'] {
-		stroke: #f2c443;
+		stroke: var(--yellow);
 	}
 	.det[data-color='green'] {
-		stroke: #3fa564;
+		stroke: var(--green);
 	}
 	.det[data-color='blue'] {
-		stroke: #4c86e8;
+		stroke: var(--blue);
 	}
 	.det[data-color='black'] {
-		stroke: #111;
+		stroke: var(--black);
 	}
 	.unsure {
 		stroke: #e27be6;

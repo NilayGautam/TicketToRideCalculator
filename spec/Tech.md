@@ -22,20 +22,20 @@ Camera (getUserMedia)
 
 ## Stack
 
-| Concern             | Choice                                             | Why                                                                                           |
-| ------------------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Language            | TypeScript (strict)                                | Type safety across map data, vision and scoring.                                              |
-| UI framework        | Svelte 5 + SvelteKit (static adapter)              | Small bundles and fast on mid-range phones.                                                   |
-| Build               | Vite                                               | Standard, fast, first-class with SvelteKit.                                                   |
-| Vision              | Hand-written TypeScript (`src/lib/vision`)         | The pipeline only needs a homography, edge profiles and Lab color math; no 8MB WASM download. |
-| Optional ML (later) | ONNX Runtime Web with WebGPU / WASM                | Only if classic CV misses accuracy targets.                                                   |
-| Offline             | Service worker via `vite-plugin-pwa`               | Works at a game table with bad Wi-Fi.                                                         |
-| Storage             | IndexedDB (via `idb`)                              | Cached maps, calibration, recent games.                                                       |
-| Fuzzy search        | Custom scorer (`src/lib/tickets/match.ts`)         | Typo-tolerant ticket matching, see below.                                                     |
-| Unit tests          | Vitest                                             | Scoring engine and matching logic.                                                            |
-| E2E tests           | Playwright with a fake camera stream               | Feeds recorded board videos as the camera input.                                              |
-| Lint / format       | ESLint + Prettier + `svelte-check`                 | Enforced in CI.                                                                               |
-| Hosting             | Cloudflare Pages at `tickettoride.nilaygautam.com` | Free static hosting with HTTPS, which camera access requires.                                 |
+| Concern             | Choice                                                     | Why                                                                                           |
+| ------------------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Language            | TypeScript (strict)                                        | Type safety across map data, vision and scoring.                                              |
+| UI framework        | Svelte 5 + SvelteKit (static adapter)                      | Small bundles and fast on mid-range phones.                                                   |
+| Build               | Vite                                                       | Standard, fast, first-class with SvelteKit.                                                   |
+| Vision              | Hand-written TypeScript (`src/lib/vision`)                 | The pipeline only needs a homography, edge profiles and Lab color math; no 8MB WASM download. |
+| Optional ML (later) | ONNX Runtime Web with WebGPU / WASM                        | Only if classic CV misses accuracy targets.                                                   |
+| Offline             | SvelteKit's built-in service worker (`src/service-worker`) | Works at a game table with bad Wi-Fi.                                                         |
+| Storage             | `localStorage`                                             | The current game, players and color calibration; photos stay in memory only.                  |
+| Fuzzy search        | Custom scorer (`src/lib/tickets/match.ts`)                 | Typo-tolerant ticket matching, see below.                                                     |
+| Unit tests          | Vitest                                                     | Scoring engine and matching logic.                                                            |
+| E2E tests           | Playwright with a fake camera stream                       | Feeds recorded board videos as the camera input.                                              |
+| Lint / format       | ESLint + Prettier + `svelte-check`                         | Enforced in CI.                                                                               |
+| Hosting             | Cloudflare Pages at `tickettoride.nilaygautam.com`         | Free static hosting with HTTPS, which camera access requires.                                 |
 
 ## Why map-aware detection instead of counting trains
 

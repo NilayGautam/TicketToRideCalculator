@@ -5,6 +5,7 @@
 	import { PLAYER_INFO, type PlayerColor } from '#lib/players.js';
 	import type { Claims } from '#lib/scoring/index.js';
 	import type { Point } from '#lib/vision/geometry.js';
+	import RouteBadge from './RouteBadge.svelte';
 
 	type Props = {
 		map: MapDefinition;
@@ -96,6 +97,9 @@
 	const usedCities = $derived(
 		focus ? new Set(visible.flatMap((r) => [r.route.from, r.route.to])) : null
 	);
+	/** Largest badge, up to 20 units, that stays clear of the station circles at both ends. */
+	const badgeSize = (len: number) =>
+		Math.max(sw(12), Math.min(sw(20), (len / 2 - sw(8)) * Math.SQRT2));
 	const cityName = (id: string) => map.cities.find((c) => c.id === id)?.name ?? id;
 </script>
 
@@ -150,6 +154,17 @@
 		{/if}
 		{#if selected === r.route.id}
 			<line x1={r.a.x} y1={r.a.y} x2={r.b.x} y2={r.b.y} class="selected" stroke-width={sw(22)} />
+		{/if}
+	{/each}
+
+	{#each visible as r (r.route.id)}
+		{#if r.owner}
+			<RouteBadge
+				x={(r.a.x + r.b.x) / 2}
+				y={(r.a.y + r.b.y) / 2}
+				size={badgeSize(r.len)}
+				color={r.owner}
+			/>
 		{/if}
 	{/each}
 

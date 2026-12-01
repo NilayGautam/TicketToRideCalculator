@@ -42,12 +42,38 @@ function load(): Persisted | null {
 		const raw = localStorage.getItem(STORAGE_KEY);
 		if (!raw) return null;
 		const data = JSON.parse(raw) as Persisted;
-		if (!getMap(data.mapId)) return null;
-		data.players = data.players.filter(isPlayerColor);
-		return { ...empty(data.mapId), ...data };
+		const map = getMap(data.mapId);
+		if (!map) return null;
+		return sanitize(map, { ...empty(data.mapId), ...data });
 	} catch {
 		return null;
 	}
+}
+
+/** Keep only ids the current map data still defines, so a map data update cannot break a saved game. */
+function sanitize(map: MapDefinition, data: Persisted): Persisted {
+	const routeIds = new Set(map.routes.map((r) => r.id));
+	const ticketIds = new Set(map.tickets.map((t) => t.id));
+	const cityIds = new Set(map.cities.map((c) => c.id));
+	const keep = <T>(record: Record<string, T>, ok: (key: string, value: T) => boolean) =>
+		Object.fromEntries(Object.entries(record).filter(([k, v]) => ok(k, v)));
+	const perPlayer = (record: Partial<Record<PlayerColor, string[]>>, ids: Set<string>) =>
+		Object.fromEntries(
+			Object.entries(record).flatMap(([color, list]) =>
+				isPlayerColor(color) && Array.isArray(list)
+					? [[color, list.filter((id) => ids.has(id))]]
+					: []
+			)
+		) as Partial<Record<PlayerColor, string[]>>;
+	return {
+		...data,
+		players: data.players.filter(isPlayerColor),
+		claims: keep(data.claims, (id, color) => routeIds.has(id) && isPlayerColor(color)),
+		confidence: keep(data.confidence, (id) => routeIds.has(id)),
+		tickets: perPlayer(data.tickets, ticketIds),
+		stations: perPlayer(data.stations, cityIds),
+		references: keep(data.references, (color) => isPlayerColor(color))
+	};
 }
 
 class Game {
